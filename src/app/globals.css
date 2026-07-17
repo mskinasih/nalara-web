@@ -1,0 +1,178 @@
+@import "tailwindcss";
+@plugin "tailwindcss-animate";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  /* Fonts */
+  --font-display: var(--font-bricolage);
+  --font-sans: var(--font-work-sans);
+
+  /* Brand Palette */
+  --color-chocolate: #7B3F00;
+  --color-nyanza: #E9FFDB;
+  --color-celadon: #ACE1AF;
+  --color-mint: #3EB489;
+  --color-jade: #00A86B;
+
+  /* Material Design surface tokens (used in Footer) */
+  --color-inverse-surface: #2b322d;
+  --color-primary-fixed: #78fbb6;
+  --color-primary-fixed-dim: #59de9b;
+  --color-secondary-fixed: #86f8c8;
+  --color-surface-variant: #dde4dd;
+  --color-outline-variant: #bccabe;
+  --color-background: #f4fbf3;
+
+  /* Tailwind theme overrides */
+  --color-background: #f4fbf3;
+  --color-foreground: #7B3F00;
+  --color-primary: #00A86B;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #ACE1AF;
+  --color-secondary-foreground: #7B3F00;
+  --color-muted: #E9FFDB;
+  --color-muted-foreground: rgba(123, 63, 0, 0.6);
+  --color-card: #ffffff;
+  --color-card-foreground: #7B3F00;
+  --color-border: #7B3F00;
+  --color-ring: #00A86B;
+  --radius-sm: 0.5rem;
+  --radius-md: 1rem;
+  --radius-lg: 2rem;
+  --radius-xl: 3rem;
+
+  @keyframes accordion-down {
+    from { height: 0; }
+    to { height: var(--radix-accordion-content-height); }
+  }
+  @keyframes accordion-up {
+    from { height: var(--radix-accordion-content-height); }
+    to { height: 0; }
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #E9FFDB;
+    color: #7B3F00;
+    font-family: var(--font-work-sans), sans-serif;
+    overflow-x: hidden;
+  }
+}
+
+/* ============================================
+   UTILITY: Organic Border
+============================================ */
+@utility organic-border {
+  border: 2px solid #7B3F00;
+}
+
+/* ============================================
+   UTILITY: Hard-Offset Shadow
+============================================ */
+@utility hard-soft-shadow {
+  box-shadow: 6px 6px 0px 0px rgba(123, 63, 0, 0.1);
+  transition: all 0.3s ease;
+}
+@utility hard-soft-shadow-hover {
+  transform: translateY(-4px);
+  box-shadow: 10px 10px 0px 0px rgba(123, 63, 0, 0.2);
+}
+
+/* ============================================
+   ANIMATIONS
+============================================ */
+
+/* Pulse Jade - glow ring on buttons */
+@keyframes pulse-jade {
+  0%   { box-shadow: 0 0 0 0 rgba(0, 168, 107, 0.4); }
+  70%  { box-shadow: 0 0 0 15px rgba(0, 168, 107, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(0, 168, 107, 0); }
+}
+.pulse-jade {
+  animation: pulse-jade 2s infinite;
+}
+
+/* Float Animation - main hero image */
+@keyframes float-ambient {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50%       { transform: translateY(-15px) rotate(1deg); }
+}
+.float-animation {
+  animation: float-ambient 6s ease-in-out infinite;
+}
+
+/* Float Book - floating book decoration */
+@keyframes float-book-ambient {
+  0%, 100% { transform: translateY(0) rotate(5deg); }
+  50%       { transform: translateY(-12px) rotate(-3deg); }
+}
+.float-book {
+  animation: float-book-ambient 5s ease-in-out infinite;
+}
+
+/* Badge Glow - cycling badge background */
+@keyframes badge-glow {
+  0%, 100% { background-color: #3EB489; }
+  50%       { background-color: #78fbb6; }
+}
+.badge-glow {
+  animation: badge-glow 2s infinite;
+}
+
+/* ============================================
+   SCROLL REVEAL
+============================================ */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============================================
+   WAVE DIVIDER
+============================================ */
+.wave-divider {
+  width: 100%;
+  height: auto;
+  line-height: 0;
+  display: block;
+}
+
+/* ============================================
+   CARD HOVER EFFECTS
+============================================ */
+.card-hover {
+  transition: all 0.3s ease;
+}
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 10px 10px 0px 0px rgba(123, 63, 0, 0.2);
+}
+
+/* ============================================
+   BRICOLAGE GROTESQUE DISPLAY STYLES
+============================================ */
+.font-display {
+  font-family: var(--font-bricolage), sans-serif;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.text-display {
+  font-size: clamp(2rem, 5vw, 3rem);
+}
